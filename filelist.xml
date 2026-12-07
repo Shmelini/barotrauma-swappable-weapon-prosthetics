@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ContentPackage name="Swappable Weapon Prosthetics" modversion="1.0.0" corepackage="False" gameversion="1.15.34.1">
+<ContentPackage name="Swappable Weapon Prosthetics" modversion="1.0.0" corepackage="False" gameversion="1.15.34.1" modicon="%ModDir%/workshop_cover.png">
   <Item file="%ModDir%/Content/Items/Prosthetics/ProstheticsOverride.xml" />
 </ContentPackage>

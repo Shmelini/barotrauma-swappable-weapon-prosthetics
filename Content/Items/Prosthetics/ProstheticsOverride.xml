@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <override>
+
+    <!-- ============================================================================ -->
+    <!-- Kinetic Hammer Prosthetic: was ForceMode="1", now toggles hand <-> hammer    -->
+    <!-- ============================================================================ -->
+    <Item identifier="kinetichammerprosthetic" category="Weapon" tags="smallitem,prosthetic,multimodeprosthetic,weapon" scale="0.55" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_heavy">
+      <InventoryIcon texture="%ModDir%/Content/UI/InventoryIconAtlas.png" sheetelementsize="64,64" sheetindex="0,3"/>
+      <PreferredContainer secondary="descendantmedcabinet" amount="1" spawnprobability="0.1"/>
+      <Sprite name="Kinetic Hammer" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="320,320,100,64" origin="0.5,0.5" depth="0.6"/>
+      <Body width="96" height="36" density="15"/>
+      <PreferredContainer primary="medcab" secondary="medcab"/>
+      <Price baseprice="1200" requiredfaction="descendants">
+        <Price storeidentifier="merchantarmorydescendants" minavailable="2">
+          <Reputation faction="descendants" min="40"/>
+        </Price>
+      </Price>
+      <Fabricate suitablefabricators="descendantfabricator" requiredtime="20" requiresrecipe="true">
+        <RequiredItem identifier="titaniumaluminiumalloy" amount="4" />
+        <RequiredItem identifier="physicorium" amount="2" />
+      </Fabricate>
+      <Deconstruct time="15">
+        <Item identifier="titaniumaluminiumalloy" amount="3" />
+        <Item identifier="physicorium" />
+      </Deconstruct>
+      <Wearable limbtype="RightForearm" prostheticsLimbTypes="RightForearm,RightHand" slots="Any,RightHandProsthetic" msg="ItemMsgPickUpSelect">
+        <sprite name="Kinetic Hammer Wearable Forearm" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="321,99,21,73" limb="RightForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.48,0.4" />
+        <sprite name="Kinetic Hammer Wearable Hand Extended" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="124,49,19,24" limb="RightHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.4,0.5" depthlimb="RightForearm">
+          <Conditional mode="0" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <sprite name="Kinetic Hammer Wearable Hand Retracted" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="0,0,1,1" limb="RightHand" hidelimb="true" hideotherwearables="true">
+          <Conditional mode="1" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+      </Wearable>
+      <Wearable limbtype="LeftForearm" prostheticsLimbTypes="LeftForearm,LeftHand" slots="Any,LeftHandProsthetic" msg="ItemMsgPickUpSelect">
+        <sprite name="Kinetic Hammer Wearable Forearm" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="321,99,21,73" limb="LeftForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.48,0.4" />
+        <sprite name="Kinetic Hammer Wearable Hand Extended" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="124,49,19,24" limb="LeftHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.4,0.5" depthlimb="LeftForearm">
+          <Conditional mode="0" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <sprite name="Kinetic Hammer Wearable Hand Retracted" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="0,0,1,1" limb="LeftHand" hidelimb="true" hideotherwearables="true">
+          <Conditional mode="1" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+      </Wearable>
+      <ItemContainer capacity="1" maxstacksize="1" locked="true" drawinventory="false" showcontainedstateindicator="false" removecontaineditemsondeconstruct="true" spawnwithid="kinetichammer" spawnwithidonce="true" allowdraganddrop="false" allowswappingcontaineditems="false"/>
+      <SwappableProsthetic>
+        <SwapSound file="%ModDir%/Content/Items/Prosthetics/OTHER_prostheticBladeSwitch.ogg" range="500"/>
+      </SwappableProsthetic>
+    </Item>
+
+    <!-- ============================================================================ -->
+    <!-- Flamer Arm Prosthetic: was ForceMode="1", now toggles hand <-> flamer        -->
+    <!-- ============================================================================ -->
+    <Item identifier="flamerarmprosthetic" category="Weapon" tags="smallitem,prosthetic,multimodeprosthetic,weapon" scale="0.55" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_heavy">
+      <PreferredContainer primary="medcab" secondary="medcab"/>
+      <PreferredContainer secondary="descendantmedcabinet" amount="1" spawnprobability="0.2"/>
+      <InventoryIcon texture="%ModDir%/Content/UI/InventoryIconAtlas.png" sheetelementsize="64,64" sheetindex="6,2"/>
+      <Sprite name="Flamer" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="287,208,145,58" origin="0.5,0.5" depth="0.6"/>
+      <Body width="140" height="45" density="15"/>
+      <Price baseprice="1200" requiredfaction="descendants">
+        <Price storeidentifier="merchantarmorydescendants" minavailable="2">
+          <Reputation faction="descendants" min="40"/>
+        </Price>
+      </Price>
+      <Fabricate suitablefabricators="descendantfabricator" requiredtime="20" requiresrecipe="true">
+        <RequiredItem identifier="titaniumaluminiumalloy" amount="4" />
+        <RequiredItem identifier="physicorium" amount="2" />
+        <RequiredItem identifier="rubber" amount="2" />
+      </Fabricate>
+      <Deconstruct time="15">
+        <Item identifier="titaniumaluminiumalloy" amount="3" />
+        <Item identifier="physicorium" />
+        <Item identifier="rubber" />
+      </Deconstruct>
+      <Wearable limbtype="LeftForearm" prostheticslimbtypes="LeftForearm,LeftHand" slots="Any,LeftHandProsthetic" msg="ItemMsgPickUpSelect">
+        <Sprite name="Flamer Arm Forearm" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="321,99,21,73" limb="LeftForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.48,0.4"/>
+        <Sprite name="Flamer Arm Hand Extended" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="124,49,19,24" limb="LeftHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.4,0.5" depthlimb="LeftForearm">
+          <Conditional mode="0" targetitemcomponent="SwappableProsthetic"/>
+        </Sprite>
+        <!-- just hides the limb in weapon mode, the actual sprite is on the holdable flamerarm_flamer -->
+        <Sprite name="Flamer Arm Hand Retracted" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="0,0,1,1" limb="LeftHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.62,0.42" depthlimb="LeftForearm">
+          <Conditional mode="1" targetitemcomponent="SwappableProsthetic"/>
+        </Sprite>
+        <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+      </Wearable>
+      <Wearable limbtype="RightForearm" prostheticslimbtypes="RightForearm,RightHand" slots="Any,RightHandProsthetic" msg="ItemMsgPickUpSelect">
+        <Sprite name="Flamer Arm Forearm" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="321,99,21,73" limb="RightForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.48,0.4"/>
+        <Sprite name="Flamer Arm Hand Extended" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="124,49,19,24" limb="RightHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.4,0.5" depthlimb="RightForearm">
+          <Conditional mode="0" targetitemcomponent="SwappableProsthetic"/>
+        </Sprite>
+        <!-- just hides the limb in weapon mode, the actual sprite is on the holdable flamerarm_flamer -->
+        <Sprite name="Flamer Arm Hand Retracted" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="0,0,1,1" limb="RightHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.62,0.42" depthlimb="RightForearm">
+          <Conditional mode="1" targetitemcomponent="SwappableProsthetic"/>
+        </Sprite>
+        <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+      </Wearable>
+      <ItemContainer capacity="1" maxstacksize="1" locked="true" drawinventory="false" showcontainedstateindicator="false" removecontaineditemsondeconstruct="true" spawnwithid="flamerarm_flamer" spawnwithidonce="true" allowdraganddrop="false" allowswappingcontaineditems="false"/>
+      <SwappableProsthetic>
+        <SwapSound file="%ModDir%/Content/Items/Prosthetics/OTHER_prostheticToolSwitch.ogg" range="500"/>
+      </SwappableProsthetic>
+    </Item>
+
+    <!-- ============================================================================ -->
+    <!-- HMG Arm Prosthetic: was ForceMode="1", now toggles hand <-> HMG              -->
+    <!-- ============================================================================ -->
+    <Item name="" identifier="prosthetichmgarm" scale="0.55" category="Weapon" tags="smallitem,prosthetic,multimodeprosthetic,weapon" description="" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_heavy">
+      <PreferredContainer primary="medcab" secondary="medcab"/>
+      <PreferredContainer secondary="descendantmedcabinet" amount="1" spawnprobability="0.2"/>
+      <InventoryIcon texture="%ModDir%/Content/UI/InventoryIconAtlas.png" sheetelementsize="64,64" sheetindex="7,1" />
+      <Sprite name="Prosthetic HMG" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="61,390,230,55" origin="0.5,0.5" depth="0.6"/>
+      <Body width="225" height="45" density="15" />
+      <Price baseprice="1500" requiredfaction="descendants" minleveldifficulty="50">
+        <Price storeidentifier="merchantarmorydescendants" minavailable="1" maxavailable="2">
+          <Reputation faction="descendants" min="60"/>
+        </Price>
+      </Price>
+      <Fabricate suitablefabricators="descendantfabricator" requiredtime="20" requiresrecipe="true">
+        <RequiredItem identifier="titaniumaluminiumalloy" amount="5" />
+        <RequiredItem identifier="physicorium" amount="3" />
+      </Fabricate>
+      <Deconstruct time="15">
+        <Item identifier="titaniumaluminiumalloy" amount="3" />
+        <Item identifier="physicorium" amount="2" />
+      </Deconstruct>
+      <Wearable limbtype="RightForearm" prostheticsLimbTypes="RightForearm,RightHand" slots="Any,RightHandProsthetic" msg="ItemMsgPickUpSelect">
+        <sprite name="Prosthetic HMG Wearable Forearm" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="321,99,21,73" limb="RightForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.48,0.4" />
+        <sprite name="Prosthetic HMG Wearable Hand Extended" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="124,49,19,24" limb="RightHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.4,0.5" depthlimb="RightForearm">
+          <Conditional mode="0" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <sprite name="Prosthetic HMG Wearable Hand Retracted" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="0,0,1,1" limb="RightHand" hidelimb="true" hideotherwearables="true">
+          <Conditional mode="1" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+      </Wearable>
+      <Wearable limbtype="LeftForearm" prostheticsLimbTypes="LeftForearm,LeftHand" slots="Any,LeftHandProsthetic" msg="ItemMsgPickUpSelect">
+        <sprite name="Prosthetic HMG Wearable Forearm" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="321,99,21,73" limb="LeftForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.48,0.4" />
+        <sprite name="Prosthetic HMG Wearable Hand Extended" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="124,49,19,24" limb="LeftHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.4,0.5" depthlimb="LeftForearm">
+          <Conditional mode="0" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <sprite name="Prosthetic HMG Wearable Hand Retracted" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="0,0,1,1" limb="LeftHand" hidelimb="true" hideotherwearables="true">
+          <Conditional mode="1" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+      </Wearable>
+      <ItemContainer capacity="1" maxstacksize="1" locked="true" drawinventory="false" showcontainedstateindicator="false" removecontaineditemsondeconstruct="true" spawnwithid="prosthetichmgarm_hmg" spawnwithidonce="true" allowdraganddrop="false" allowswappingcontaineditems="false"/>
+      <SwappableProsthetic>
+        <SwapSound file="%ModDir%/Content/Items/Prosthetics/OTHER_prostheticToolSwitch.ogg" range="500"/>
+      </SwappableProsthetic>
+    </Item>
+
+    <!-- ============================================================================ -->
+    <!-- Harpoon Gun Arm Prosthetic: was ForceMode="1", now toggles hand <-> harpoon  -->
+    <!-- ============================================================================ -->
+    <Item name="" identifier="prostheticharpoongun" scale="0.55" category="Weapon" tags="smallitem,prosthetic,multimodeprosthetic,weapon" description="" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_heavy">
+      <PreferredContainer primary="medcab" secondary="medcab"/>
+      <PreferredContainer secondary="descendantmedcabinet" amount="1" spawnprobability="0.2"/>
+      <InventoryIcon texture="%ModDir%/Content/UI/InventoryIconAtlas.png" sheetelementsize="64,64" sheetindex="7,2" />
+      <Sprite name="Crude Harpoon Gun" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="64,360,182,27" origin="0.5,0.5" depth="0.6"/>
+      <Body width="180" height="20" density="15" />
+      <Price baseprice="900" requiredfaction="descendants">
+        <Price storeidentifier="merchantarmorydescendants" minavailable="2">
+          <Reputation faction="descendants" min="40"/>
+        </Price>
+      </Price>
+      <Fabricate suitablefabricators="descendantfabricator" requiredtime="20" requiresrecipe="true">
+        <RequiredItem identifier="titaniumaluminiumalloy" amount="2" />
+        <RequiredItem identifier="steel" amount="2" />
+      </Fabricate>
+      <Deconstruct time="15">
+        <Item identifier="titaniumaluminiumalloy" />
+        <Item identifier="steel" />
+      </Deconstruct>
+      <Wearable limbtype="RightForearm" prostheticsLimbTypes="RightForearm,RightHand" slots="Any,RightHandProsthetic" msg="ItemMsgPickUpSelect">
+        <sprite name="Prosthetic Harpoon Gun Wearable Forearm" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="321,99,21,73" limb="RightForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.48,0.4" />
+        <sprite name="Prosthetic Harpoon Gun Wearable Hand Extended" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="124,49,19,24" limb="RightHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.4,0.5" depthlimb="RightForearm">
+          <Conditional mode="0" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <sprite name="Prosthetic Harpoon Gun Wearable Hand Retracted" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="0,0,1,1" limb="RightHand" hidelimb="true" hideotherwearables="true">
+          <Conditional mode="1" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+      </Wearable>
+      <Wearable limbtype="LeftForearm" prostheticsLimbTypes="LeftForearm,LeftHand" slots="Any,LeftHandProsthetic" msg="ItemMsgPickUpSelect">
+        <sprite name="Prosthetic Harpoon Gun Wearable Forearm" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="321,99,21,73" limb="LeftForearm" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="1.1" hideotherwearables="true" hidewearablesoftype="Item" origin="0.48,0.4" />
+        <sprite name="Prosthetic Harpoon Gun Wearable Hand Extended" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="124,49,19,24" limb="LeftHand" hidelimb="true" hideotherwearables="true" scale="0.6" origin="0.4,0.5" depthlimb="LeftForearm">
+          <Conditional mode="0" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <sprite name="Prosthetic Harpoon Gun Wearable Hand Retracted" texture="%ModDir%/Content/Items/Prosthetics/Prosthetics.png" sourcerect="0,0,1,1" limb="LeftHand" hidelimb="true" hideotherwearables="true">
+          <Conditional mode="1" targetitemcomponent="SwappableProsthetic"/>
+        </sprite>
+        <Sound file="Content/Items/Jobgear/OTHER_prostheticsInstall.ogg" range="500" type="OnEquippedAsProsthetic" />
+      </Wearable>
+      <ItemContainer capacity="1" maxstacksize="1" locked="true" drawinventory="false" showcontainedstateindicator="false" removecontaineditemsondeconstruct="true" spawnwithid="prostheticharpoongun_harpoongun" spawnwithidonce="true" allowdraganddrop="false" allowswappingcontaineditems="false"/>
+      <SwappableProsthetic>
+        <SwapSound file="%ModDir%/Content/Items/Prosthetics/OTHER_prostheticToolSwitch.ogg" range="500"/>
+      </SwappableProsthetic>
+    </Item>
+
+
+  </override>
+</Items>
